@@ -39,6 +39,8 @@ p{margin:0 0 14px;max-width:62ch}.soft{color:var(--soft)}
 .list li{padding-top:16px;border-top:1px solid var(--line)}
 .meta{font-size:14px;color:var(--soft)}
 .tag{display:inline-block;font-size:13px;color:var(--acc);margin-bottom:2px}
+.avatar{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;margin:3vh 0 0;border:3px solid var(--acc);box-shadow:0 0 0 7px rgba(255,179,203,.16),0 10px 30px rgba(10,8,30,.4)}
+.avatar+h1{margin-top:18px}
 .note{font-size:13px;color:var(--soft);margin-top:26px}
 .dock{position:fixed;right:max(5vw,18px);bottom:20px;z-index:3;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:min(420px,calc(100vw - 36px));padding:8px 14px;border-radius:14px;background:rgba(22,22,58,.62);backdrop-filter:blur(6px)}
 .hint{font-size:13px;color:var(--soft)}
@@ -56,6 +58,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 <main>
 <section id="home">
+  <img class="avatar" src="photo.jpg" alt="Beste Tasci" width="132" height="132">
   <h1>Beste Tasci</h1>
   <p>I'm a joint PhD student at Helmholtz Munich, between Eric Schulz's Institute for Human-Centered AI and Steffen Schneider's Dynamical Inference Lab.</p>
   <p class="soft">I treat foundation models as model organisms of the mind: I open them up with mechanistic interpretability to find the features behind human-like decisions — and ask what they teach us about cognition.</p>
