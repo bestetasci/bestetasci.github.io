@@ -8,14 +8,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: poetic science at dusk — a thinker on the shore, after Munch's Melancholy (1892)
-   IDEA: one living particle specimen that reshapes itself for every page — head, brain, neurons, sakura / anemone
+   IDEA: one living particle specimen that reshapes itself for every page — brain, network, papers, audience, sakura, growth rings
    PICTURE: a pensive woman on the shore after Munch's Melancholy, her thoughts morphing on every page change
    COLOUR and TYPE: Munch dusk — ultramarine, violet, rose, ochre horizon, pale shore — with blossom pink; Sora
    LAYOUT: reading column left, specimen right; on phones the specimen sits behind the top */
 :root{color-scheme:dark;--bg:#2a2a5c;--ink:#f7efe9;--soft:#ddcfd8;--line:rgba(247,239,233,.2);--acc:#ffb3cb;--card:rgba(26,26,64,.58)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip;transition:background .8s}
-body.ocean{--bg:#05253f;--ink:#e8f6fb;--soft:#a7cfde;--line:rgba(232,246,251,.18);--acc:#ffa07a;--card:rgba(5,37,63,.82);background:linear-gradient(#04203a,#0a4a6b) fixed}
 a{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,7 +23,6 @@ a{color:var(--acc)}
 <style>
 #cv{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(5vw,18px);background:linear-gradient(rgba(22,22,58,.75) 50%,transparent)}
-body.ocean header{background:linear-gradient(#04203a 60%,transparent)}
 .logo{font-weight:600;color:var(--ink);text-decoration:none;font-size:17px}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
@@ -42,11 +40,9 @@ p{margin:0 0 14px;max-width:62ch}.soft{color:var(--soft)}
 .meta{font-size:14px;color:var(--soft)}
 .tag{display:inline-block;font-size:13px;color:var(--acc);margin-bottom:2px}
 .note{font-size:13px;color:var(--soft);margin-top:26px}
-.dock{position:fixed;right:max(5vw,18px);bottom:20px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.dock{position:fixed;right:max(5vw,18px);bottom:20px;z-index:3;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:min(420px,calc(100vw - 36px));padding:8px 14px;border-radius:14px;background:rgba(22,22,58,.62);backdrop-filter:blur(6px)}
 .hint{font-size:13px;color:var(--soft)}
-.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card);backdrop-filter:blur(8px)}
-.tabs button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--soft);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.credit{flex-basis:100%;text-align:right;font-size:13px;color:var(--soft)}.credit a{color:var(--ink)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:900px){main{width:auto;margin:44vh max(5vw,18px) 0;padding:20px;background:var(--card);border-radius:18px;backdrop-filter:blur(6px)}h1,h2{margin-top:0}.hint{display:none}}
 </style>
@@ -119,31 +115,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 
 <div class="dock">
   <span class="hint" id="hint"></span>
-  <div class="tabs" role="tablist" aria-label="Scene"><button role="tab" id="t-sakura" aria-selected="true">Sakura</button><button role="tab" id="t-ocean" aria-selected="false">Ocean</button></div>
+  <span class="credit">Inspired by Edvard Munch, <a href="https://en.wikipedia.org/wiki/Melancholy_(Munch)"><i>Melancholy</i></a> (1892)</span>
 </div>
 <script>
 {
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), hintEl = document.getElementById('hint');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, tab = 'sakura', page = 'home', parts = [], petals = [], bubbles = [], forms = {}, mt0 = 0;
+let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, tab = 'sakura', page = 'home', parts = [], petals = [], forms = {}, mt0 = 0;
 const M = { x: -1e4, y: -1e4, sx: -1e4, sy: -1e4, on: false };
-const fish = { x: 500, y: 520, vx: 0, vy: 0, dir: 1 };
-const PAGES = { home: ['head', 'brain'], research: ['ground', 'network'], publications: ['ground', 'papers'], talks: ['ground', 'audience'], blog: ['ground', 'final'], 'cv-page': ['ground', 'rings'] };
-const HINTS = { sakura: 'Your cursor leaves a trail of thoughts · click to scatter them', ocean: 'The clownfish follows you · click for bubbles' };
+const PAGES = { home: ['head', 'brain'], research: ['head', 'network'], publications: ['head', 'papers'], talks: ['head', 'audience'], blog: ['head', 'final'], 'cv-page': ['head', 'rings'] };
+const HINTS = { sakura: 'Your cursor leaves a trail of thoughts · click to scatter them' };
 const isDark = () => { const a = document.documentElement.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
 const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 function palette() {
-  if (tab === 'ocean') return { head: '#bfe3f0', brain: '#ffa3c6', neur: '#ff7fb2', a: '#ff6f9f', b: '#ffd2e4', ground: '#e9d6a8' };
   return { head: '#14152f', brain: '#ffc9db', neur: '#ffa3c4', a: '#120f2a', b: '#ffb3cd', b2: '#ffe4ed', ground: '#14152f', petal: '#ffb7cf' };
 }
 /* ---------- seeded random + shape drawing in a 1000×1000 scene ---------- */
 let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-function head(c) {
-  c.lineWidth = 5; c.beginPath();
-  c.moveTo(395, 990); c.bezierCurveTo(400, 930, 360, 880, 352, 800); c.bezierCurveTo(340, 690, 420, 600, 520, 598);
-  c.bezierCurveTo(610, 596, 660, 650, 668, 712); c.lineTo(676, 742); c.lineTo(712, 802); c.lineTo(684, 812);
-  c.lineTo(690, 838); c.lineTo(678, 846); c.lineTo(684, 866); c.bezierCurveTo(678, 900, 640, 905, 610, 900); c.lineTo(600, 990); c.stroke();
-}
 function smooth(c, pts) {
   const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   let m = mid(pts[n - 1], pts[0]); c.beginPath(); c.moveTo(m[0], m[1]);
@@ -230,21 +218,6 @@ function branches(c) {
   br(440, 905, -Math.PI / 2, 160, 28, 7);
 }
 function blossoms(c, light) { tips.forEach(([x, y], i) => { if ((i % 2 === 0) !== light) for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(x + (rnd() - .5) * 30, y + (rnd() - .5) * 30, 8 + rnd() * 9, 0, 7); c.fill(); } }); }
-function hill(c) { c.lineWidth = 6; c.beginPath(); c.moveTo(60, 965); c.quadraticCurveTo(500, 860, 940, 965); c.stroke(); c.lineWidth = 3; for (let i = 0; i < 26; i++) { const x = 120 + i * 30, y = 960 - Math.sin((x - 60) / 880 * Math.PI) * 48; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 6 - rnd() * 12, y - 14 - rnd() * 10); c.stroke(); } }
-let tent = [];
-function anemone(c) {
-  tent = []; c.beginPath(); c.ellipse(500, 905, 150, 34, 0, 0, 7); c.fill(); c.lineCap = 'round';
-  for (let i = 0; i < 34; i++) {
-    const f = i / 33, a = -Math.PI + .25 + f * (Math.PI - .5), sx = 500 + Math.cos(a) * 140, sy = 895 + Math.sin(a) * 20;
-    const L = 230 + rnd() * 170, ex = sx + Math.cos(a) * L * .55, ey = sy - L * (0.7 + rnd() * .25), cx = sx + Math.cos(a) * L * .15, cy = sy - L * .55;
-    for (let s = 0; s < 10; s++) { const u = s / 10, v = (s + 1) / 10, q = (t) => [(1 - t) ** 2 * sx + 2 * (1 - t) * t * cx + t * t * ex, (1 - t) ** 2 * sy + 2 * (1 - t) * t * cy + t * t * ey]; const [x1, y1] = q(u), [x2, y2] = q(v); c.lineWidth = 15 - u * 9; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
-    tent.push([ex, ey]);
-  }
-}
-function tentTips(c) { tent.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); }); }
-function seabed(c) { c.lineWidth = 5; c.beginPath(); c.moveTo(40, 960); for (let x = 40; x <= 960; x += 40) c.quadraticCurveTo(x + 20, 950 + (rnd() - .5) * 20, x + 40, 960); c.stroke(); [[200, 940, 60, 32], [800, 935, 75, 40], [880, 948, 30, 18]].forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, Math.PI, 2 * Math.PI); c.stroke(); }); }
-
-
 /* ---------- sample a drawing into points ---------- */
 const off = document.createElement('canvas'); off.width = off.height = 1000; const oc = off.getContext('2d', { willReadFrequently: true });
 function sample(draw, n, color, size) {
@@ -260,18 +233,16 @@ function layers(ls, n) { let out = []; ls.forEach(([f, w, col, s]) => { out = ou
 
 
 function build() {
-  seed = tab === 'sakura' ? 7 : 11;
+  seed = 7;
   const N = W < 900 ? 1500 : 3400, A = Math.round(N * .26), B = N - A, p = palette();
   forms = {
-    head: tab === 'sakura' ? sample(thinker, A, '#3a2f5c', 2.2) : sample(head, A, p.head, 1.6),
-    ground: tab === 'sakura' ? sample(thinker, A, '#3a2f5c', 2.2) : sample(seabed, A, p.ground, 1.6),
+    head: sample(thinker, A, '#3a2f5c', 2.2),
     brain: layers([[(c) => brain(c, 470, 420, 290), .62, '#fbe7d3', 2.1], [brainHatch, .16, '#c7a9ec', 1.7], [sunburst, .22, '#f2b37c', 2]], B),
     network: layers([[network, .64, '#cdbcff', 2], [netNodes, .36, '#ffc3d8', 2.8]], B),
     papers: layers([[papers, .82, '#f7ead9', 2], [paperTitles, .18, '#ff9fbf', 2.4]], B),
     audience: layers([[audience, .74, '#17163a', 2.6], [screenBoard, .26, '#ffd7a8', 2.2]], B),
     rings: layers([[rings, .72, '#e8c9a4', 2], [milestoneRings, .28, '#ff9fbf', 2.4]], B),
-    final: tab === 'sakura' ? layers([[branches, .36, p.a, 2.8], [(c) => blossoms(c, false), .38, p.b, 2.6], [(c) => blossoms(c, true), .3, p.b2, 2.6]], B)
-                            : layers([[anemone, .8, p.a, 2.6], [tentTips, .2, p.b, 3]], B)
+    final: layers([[branches, .36, p.a, 2.8], [(c) => blossoms(c, false), .38, p.b, 2.6], [(c) => blossoms(c, true), .3, p.b2, 2.6]], B)
   };
   const old = parts;
   parts = [];
@@ -288,15 +259,14 @@ function morph() {
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const lerp = (a, b, t) => a + (b - a) * t;
 function frame(now) {
-  if (tab === 'ocean') ctx.clearRect(0, 0, W, H); else { munch(now); ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.fillStyle = ctx.strokeStyle = '#151633'; ctx.shadowColor = 'rgba(255,175,205,.55)'; ctx.shadowBlur = 14 * sc; thinker(ctx); ctx.shadowBlur = 0; thinker(ctx); ctx.restore(); }
+  { munch(now); ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.fillStyle = ctx.strokeStyle = '#151633'; ctx.shadowColor = 'rgba(255,175,205,.55)'; ctx.shadowBlur = 14 * sc; thinker(ctx); ctx.shadowBlur = 0; thinker(ctx); ctx.restore(); }
   M.sx = (M.x - ox) / sc; M.sy = (M.y - oy) / sc;
   const raw = (now - mt0) / 1800, finalB = PAGES[page][1] === 'final';
-  if (tab === 'ocean') drawBubbles(true);
   for (const p of parts) {
     const u = ease(Math.min(1, Math.max(0, (raw - p.d) / .65)));
     let x = lerp(p.from.x, p.to.x, u), y = lerp(p.from.y, p.to.y, u);
     const c = u >= 1 ? p.to.c : [lerp(p.from.c[0], p.to.c[0], u), lerp(p.from.c[1], p.to.c[1], u), lerp(p.from.c[2], p.to.c[2], u)];
-    if (p.g && finalB) { const h = Math.max(0, 905 - p.to.y) / 400; x += Math.sin(now * (tab === 'ocean' ? .0016 : .001) + p.to.y * .012) * h * (tab === 'ocean' ? 16 : 5) * u; }
+    if (p.g && finalB) { const h = Math.max(0, 905 - p.to.y) / 400; x += Math.sin(now * .001 + p.to.y * .012) * h * 5 * u; }
     else if (p.g) { x += Math.sin(now * .0009 + p.to.y * .015) * 4 * u; y += Math.cos(now * .0007 + p.to.x * .012) * 2.5 * u; }
     const ddx = x + p.dx - M.sx, ddy = y + p.dy - M.sy, d2 = ddx * ddx + ddy * ddy;
     if (d2 < 8100 && d2 > 1) { const f = (1 - d2 / 8100) * 2.2 / Math.sqrt(d2); p.vx += ddx * f; p.vy += ddy * f; }
@@ -305,8 +275,7 @@ function frame(now) {
     const s = (p.to.s || 1.8) * sc * 1.1;
     ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; ctx.fillRect(ox + x * sc - s / 2, oy + y * sc - s / 2, s, s);
   }
-  if (tab === 'sakura') { drawPetals(now, finalB && raw > 1); drawDots(now); }
-  if (tab === 'ocean') drawFish(now);
+  drawPetals(now, finalB && raw > 1); drawDots(now);
   requestAnimationFrame(frame);
 }
 /* ---------- Munch dusk: undulating bands of sky, sea and shore ---------- */
@@ -357,30 +326,6 @@ function drawPetals(now, spawn = true) {
   });
 }
 
-/* ---------- ocean: bubbles + an original clownfish ---------- */
-function drawBubbles(live) {
-  if (bubbles.length < 40 && rnd() < .08) bubbles.push({ x: rnd() * 1000, y: 1000, r: 2 + rnd() * 5, v: .4 + rnd() * .8 });
-  ctx.strokeStyle = 'rgba(220,245,255,.5)'; ctx.lineWidth = 1;
-  bubbles = bubbles.filter((b) => { b.y -= b.v; b.x += Math.sin(b.y * .03) * .4; ctx.beginPath(); ctx.arc(ox + b.x * sc, oy + b.y * sc, b.r * sc, 0, 7); ctx.stroke(); return b.y > -200; });
-}
-function drawFish(now) {
-  const tx = M.on ? M.sx : 500 + Math.sin(now * .0005) * 260, ty = M.on ? M.sy : 520 + Math.sin(now * .0011) * 90;
-  fish.vx = fish.vx * .9 + (tx - fish.x) * .006; fish.vy = fish.vy * .9 + (ty - fish.y) * .006; fish.x += fish.vx; fish.y += fish.vy;
-  if (Math.abs(fish.vx) > .15) fish.dir = fish.vx > 0 ? 1 : -1;
-  const z = sc * 1.25, wag = Math.sin(now * .012) * .25;
-  ctx.save(); ctx.translate(ox + fish.x * sc, oy + fish.y * sc); ctx.scale(fish.dir * z, z); ctx.rotate(Math.max(-.4, Math.min(.4, fish.vy * .05)));
-  ctx.fillStyle = '#ff7a1a'; ctx.strokeStyle = '#2a1408'; ctx.lineWidth = 1.6;
-  ctx.save(); ctx.rotate(wag); ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-44, -14); ctx.quadraticCurveTo(-38, 0, -44, 14); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-  ctx.beginPath(); ctx.ellipse(0, 0, 30, 17, 0, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.save(); ctx.clip(); ctx.fillStyle = '#fff';
-  [[-14, 6], [6, 7], [22, 4]].forEach(([x, w]) => { ctx.beginPath(); ctx.ellipse(x, 0, w, 20, 0, 0, 7); ctx.fill(); ctx.stroke(); });
-  ctx.restore(); ctx.beginPath(); ctx.ellipse(0, 0, 30, 17, 0, 0, 7); ctx.stroke();
-  ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.moveTo(-8, -15); ctx.quadraticCurveTo(2, -28, 12, -15); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(19, -4, 4.5, 0, 7); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(20, -4, 2.4, 0, 7); ctx.fill();
-  ctx.restore();
-}
-
-
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -395,16 +340,14 @@ function go() {
   if (parts.length) { morph(); scrollTo(0, 0); }
 }
 function setTab(name) {
-  tab = name; document.body.classList.toggle('ocean', name === 'ocean');
-  document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.id === 't-' + name));
-  hintEl.textContent = HINTS[name]; petals = []; bubbles = []; build(); morph();
-  try { localStorage.setItem('bt-scene', name); } catch (e) {}
+  tab = name;
+  hintEl.textContent = HINTS[name]; petals = []; build(); morph();
 }
 let lastTrail = { x: 0, y: 0 };
 addEventListener('pointermove', (e) => {
   M.x = e.clientX; M.y = e.clientY; M.on = true;
   const mx = e.clientX - lastTrail.x, my = e.clientY - lastTrail.y;
-  if (tab === 'sakura' && mx * mx + my * my > 160) {
+  if (mx * mx + my * my > 160) {
     lastTrail = { x: e.clientX, y: e.clientY };
     for (let i = 0; i < 5; i++) spawnDot(e.clientX + (rnd() - .5) * 8, e.clientY + (rnd() - .5) * 8, mx * .04 + (rnd() - .5) * 1.2, my * .04 + (rnd() - .5) * 1.2);
   }
@@ -413,19 +356,14 @@ document.addEventListener('pointerleave', () => { M.x = M.y = -1e4; M.on = false
 addEventListener('pointerdown', (e) => {
   if (e.target.closest('a,button,main section')) return;
   const x = (e.clientX - ox) / sc, y = (e.clientY - oy) / sc;
-  if (tab === 'sakura') for (let i = 0; i < 60; i++) { const a = rnd() * 6.283, v = 1 + rnd() * 3.5; spawnDot(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v); }
-  else for (let i = 0; i < 14; i++) bubbles.push({ x: x + (rnd() - .5) * 30, y: y + rnd() * 20, r: 2 + rnd() * 6, v: .8 + rnd() * 1.2 });
+  for (let i = 0; i < 60; i++) { const a = rnd() * 6.283, v = 1 + rnd() * 3.5; spawnDot(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v); }
 });
-document.getElementById('t-sakura').addEventListener('click', () => setTab('sakura'));
-document.getElementById('t-ocean').addEventListener('click', () => setTab('ocean'));
 addEventListener('hashchange', go);
 addEventListener('resize', resize);
 const retheme = () => setTab(tab);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-let saved = 'sakura'; try { saved = localStorage.getItem('bt-scene') || 'sakura'; } catch (e) {}
-tab = saved === 'ocean' ? 'ocean' : 'sakura'; document.body.classList.toggle('ocean', tab === 'ocean');
-document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.id === 't-' + tab)); hintEl.textContent = HINTS[tab];
+hintEl.textContent = HINTS.sakura;
 go(); resize(); requestAnimationFrame(frame);
 }
 </script>
