@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beste Tasci</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: poetic science at dusk — a thinker on the shore, after Munch's Melancholy (1892)
+   IDEA: one living particle specimen that reshapes itself for every page — head, brain, neurons, sakura / anemone
+   PICTURE: a pensive woman on the shore after Munch's Melancholy, her thoughts morphing on every page change
+   COLOUR and TYPE: Munch dusk — ultramarine, violet, rose, ochre horizon, pale shore — with blossom pink; Sora
+   LAYOUT: reading column left, specimen right; on phones the specimen sits behind the top */
+:root{color-scheme:dark;--bg:#2a2a5c;--ink:#f7efe9;--soft:#ddcfd8;--line:rgba(247,239,233,.2);--acc:#ffb3cb;--card:rgba(26,26,64,.58)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip;transition:background .8s}
+body.ocean{--bg:#05253f;--ink:#e8f6fb;--soft:#a7cfde;--line:rgba(232,246,251,.18);--acc:#ffa07a;--card:rgba(5,37,63,.82);background:linear-gradient(#04203a,#0a4a6b) fixed}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(5vw,18px);background:linear-gradient(rgba(22,22,58,.75) 50%,transparent)}
+body.ocean header{background:linear-gradient(#04203a 60%,transparent)}
+.logo{font-weight:600;color:var(--ink);text-decoration:none;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--acc)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+main{position:relative;z-index:2;width:min(580px,46vw);margin:2vh 0 120px max(5vw,18px);padding:8px 30px 26px;background:var(--card);border-radius:20px;backdrop-filter:blur(8px)}
+section{display:none}section.on{display:block;animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-weight:300;font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.02em;margin:4vh 0 18px}
+h2{font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1.05;margin:4vh 0 18px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 14px;max-width:62ch}.soft{color:var(--soft)}
+.list{list-style:none;padding:0;margin:22px 0;display:grid;gap:18px}
+.list li{padding-top:16px;border-top:1px solid var(--line)}
+.meta{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;color:var(--acc);margin-bottom:2px}
+.note{font-size:13px;color:var(--soft);margin-top:26px}
+.dock{position:fixed;right:max(5vw,18px);bottom:20px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hint{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card);backdrop-filter:blur(8px)}
+.tabs button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:900px){main{width:auto;margin:44vh max(5vw,18px) 0;padding:20px;background:var(--card);border-radius:18px;backdrop-filter:blur(6px)}h1,h2{margin-top:0}.hint{display:none}}
+</style>
+<canvas id="cv" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#home">beste tasci</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#blog">Blog</a><a href="#cv-page">CV</a>
+  </nav>
+</header>
+
+<main>
+<section id="home">
+  <h1>Beste Tasci</h1>
+  <p>I'm a joint PhD student at Helmholtz Munich, between Eric Schulz's Institute for Human-Centered AI and Steffen Schneider's Dynamical Inference Lab.</p>
+  <p class="soft">I treat foundation models as model organisms of the mind: I open them up with mechanistic interpretability to find the features behind human-like decisions — and ask what they teach us about cognition.</p>
+  <ul class="list">
+    <li><span class="tag">Now</span><h3>Writing up cogSAE</h3><p class="meta">Sparse autoencoder features that explain human choices in Centaur.</p></li>
+    <li><span class="tag">Before</span><h3>Brains, then models</h3><p class="meta">Electrical &amp; computer engineering, neuroengineering at TUM, and clinical brain–computer interface research.</p></li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <ul class="list">
+    <li><span class="tag">PhD project</span><h3>cogSAE — features of human decision-making</h3><p class="meta">I apply sparse autoencoders to Centaur, a Llama-3.1-70B model fine-tuned on human behavioural choices, and test whether a handful of interpretable latents can explain human risky choice — compared against cognitive models like BEAST.</p></li>
+    <li><span class="tag">NeuroAI</span><h3>Do diffusion models see like the ventral stream?</h3><p class="meta">Neuromatch NeuroAI group project: representational similarity between Stable Diffusion UNet features across denoising steps and primate V1, V4 and IT recordings (THINGS Ventral Stream Dataset).</p></li>
+    <li><span class="tag">Neuromorphic</span><h3>Spiking networks for activity recognition</h3><p class="meta">Encoding inertial (IMU) signals for spiking neural networks, with a fair spatio-temporal budget across encoders.</p></li>
+    <li><span class="tag">Clinical BCI</span><h3>Intracortical recording sessions</h3><p class="meta">Ran experimental sessions with a stroke patient implanted with a Utah array — the start of my interest in restoring communication through BCIs.</p></li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Publications &amp; posters</h2>
+  <ul class="list">
+    <li><span class="tag">Poster</span><h3>Discovering Features of Human Decision-Making with Mechanistic Interpretability</h3><p class="meta">Machine + Behavior (Berlin) · Mathematics of Neuroscience and AI · Zugspitz Workshop on Cognitive and Decision Science, 2026</p></li>
+    <li><span class="tag">In preparation</span><h3>cogSAE full paper</h3><p class="meta">Journal manuscript, coming soon.</p></li>
+    <li><span class="tag">In revision</span><h3>Spiking neural networks for IMU-based activity recognition</h3><p class="meta">Manuscript being revised for resubmission.</p></li>
+  </ul>
+</section>
+
+<section id="talks">
+  <h2>Talks</h2>
+  <ul class="list">
+    <li><span class="tag">Invited</span><h3>Chris Donkin's lab</h3><p class="meta">cogSAE: interpretable features of human decision-making · slides coming soon</p></li>
+    <li><span class="tag">Public</span><h3>Deutsches Museum</h3><p class="meta">Slides coming soon</p></li>
+    <li><span class="tag">Symposium</span><h3>LLMs and cognitive science</h3><p class="meta">March · slides coming soon</p></li>
+    <li><span class="tag">Retreat</span><h3>Ringberg Retreat, MPI for Biological Intelligence</h3><p class="meta">Diffusion models vs. the primate ventral stream</p></li>
+  </ul>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <p class="soft">Short, visual write-ups of my papers and projects, plus thoughts on minds and models.</p>
+  <ul class="list"><li><span class="tag">Coming soon</span><h3>cogSAE in one scroll</h3><p class="meta">What sparse autoencoders found inside a model of human choice.</p></li></ul>
+</section>
+
+<section id="cv-page">
+  <h2>CV</h2>
+  <p class="soft">Growth rings: every ring is a year, the pink ones are the chapters below.</p>
+  <ul class="list">
+    <li><span class="tag">Since 2025</span><h3>PhD, Helmholtz Munich</h3><p class="meta">Institute for Human-Centered AI × Dynamical Inference Lab</p></li>
+    <li><span class="tag">MSc</span><h3>Neuroengineering, TUM</h3></li>
+    <li><span class="tag">BSc</span><h3>Electrical &amp; Computer Engineering</h3></li>
+  </ul>
+  <p><a href="https://www.linkedin.com/in/beste-tasci">LinkedIn</a> · <a href="https://orcid.org/0009-0008-5830-525X">ORCID</a> · <a href="https://github.com/bestetasci">GitHub</a></p>
+</section>
+<p class="note">Draft content — details to check before publishing.</p>
+</main>
+
+<div class="dock">
+  <span class="hint" id="hint"></span>
+  <div class="tabs" role="tablist" aria-label="Scene"><button role="tab" id="t-sakura" aria-selected="true">Sakura</button><button role="tab" id="t-ocean" aria-selected="false">Ocean</button></div>
+</div>
+<script>
+{
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), hintEl = document.getElementById('hint');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, tab = 'sakura', page = 'home', parts = [], petals = [], bubbles = [], forms = {}, mt0 = 0;
+const M = { x: -1e4, y: -1e4, sx: -1e4, sy: -1e4, on: false };
+const fish = { x: 500, y: 520, vx: 0, vy: 0, dir: 1 };
+const PAGES = { home: ['head', 'brain'], research: ['ground', 'network'], publications: ['ground', 'papers'], talks: ['ground', 'audience'], blog: ['ground', 'final'], 'cv-page': ['ground', 'rings'] };
+const HINTS = { sakura: 'Your cursor leaves a trail of thoughts · click to scatter them', ocean: 'The clownfish follows you · click for bubbles' };
+const isDark = () => { const a = document.documentElement.dataset.theme; return a ? a === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+function palette() {
+  if (tab === 'ocean') return { head: '#bfe3f0', brain: '#ffa3c6', neur: '#ff7fb2', a: '#ff6f9f', b: '#ffd2e4', ground: '#e9d6a8' };
+  return { head: '#14152f', brain: '#ffc9db', neur: '#ffa3c4', a: '#120f2a', b: '#ffb3cd', b2: '#ffe4ed', ground: '#14152f', petal: '#ffb7cf' };
+}
+/* ---------- seeded random + shape drawing in a 1000×1000 scene ---------- */
+let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+function head(c) {
+  c.lineWidth = 5; c.beginPath();
+  c.moveTo(395, 990); c.bezierCurveTo(400, 930, 360, 880, 352, 800); c.bezierCurveTo(340, 690, 420, 600, 520, 598);
+  c.bezierCurveTo(610, 596, 660, 650, 668, 712); c.lineTo(676, 742); c.lineTo(712, 802); c.lineTo(684, 812);
+  c.lineTo(690, 838); c.lineTo(678, 846); c.lineTo(684, 866); c.bezierCurveTo(678, 900, 640, 905, 610, 900); c.lineTo(600, 990); c.stroke();
+}
+function smooth(c, pts) {
+  const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let m = mid(pts[n - 1], pts[0]); c.beginPath(); c.moveTo(m[0], m[1]);
+  for (let i = 0; i < n; i++) { const p = pts[i], q = mid(p, pts[(i + 1) % n]); c.quadraticCurveTo(p[0], p[1], q[0], q[1]); }
+  c.closePath(); c.stroke();
+}
+function brain(c, cx, cy, R) {
+  const O = [[.78, .2], [.97, -.12], [.84, -.5], [.5, -.78], [0, -.88], [-.5, -.75], [-.86, -.42], [-.98, 0], [-.84, .28], [-.45, .36], [-.1, .5], [.3, .53], [.62, .42]];
+  const ang = O.map(([x, y]) => [Math.atan2(y, x), Math.hypot(x, y)]).sort((a, b) => a[0] - b[0]);
+  const rAt = (t) => { for (let i = 0; i < ang.length; i++) { const a = ang[i], b = ang[(i + 1) % ang.length], a1 = a[0], b1 = i + 1 < ang.length ? b[0] : b[0] + 2 * Math.PI; let tt = t; if (tt < a1) tt += 2 * Math.PI; if (tt >= a1 && tt <= b1) return a[1] + (b[1] - a[1]) * (tt - a1) / (b1 - a1); } return ang[0][1]; };
+  const ring = (s, w, f) => { const pts = []; for (let k = 0; k < 90; k++) { const t = -Math.PI + k / 90 * 2 * Math.PI, r = rAt(t) * s * (1 + w * Math.sin(t * f + s * 9)); pts.push([cx + Math.cos(t) * r * R, cy + Math.sin(t) * r * R]); } return pts; };
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  c.lineWidth = 5; smooth(c, ring(1, 0, 0));
+  c.lineWidth = 3; [[.86, .05, 22], [.71, .07, 17], [.56, .08, 13], [.41, .1, 9], [.26, .12, 6]].forEach(([s, w, f]) => smooth(c, ring(s, w, f)));
+  const P = (x, y) => [cx + x * R, cy + y * R];
+  c.lineWidth = 6; c.beginPath(); c.moveTo(...P(.62, .34)); c.quadraticCurveTo(...P(.12, .04), ...P(-.32, .1)); c.stroke();
+  c.lineWidth = 5; c.beginPath(); c.moveTo(...P(.05, -.88)); c.quadraticCurveTo(...P(.22, -.4), ...P(.1, .08)); c.stroke();
+  c.lineWidth = 4; c.beginPath(); c.ellipse(...P(-.56, .52), .33 * R, .18 * R, -.1, 0, 7); c.stroke();
+  for (let k = 1; k <= 3; k++) { c.beginPath(); c.ellipse(...P(-.56, .52), .33 * R * (1 - k * .2), .18 * R * (1 - k * .22), -.1, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); }
+  c.lineWidth = 16; c.beginPath(); c.moveTo(...P(-.2, .5)); c.quadraticCurveTo(...P(-.12, .78), ...P(-.04, .98)); c.stroke();
+}
+
+/* ---------- page forms: retro brain, network, papers, audience, growth rings ---------- */
+function sunburst(c) { c.lineWidth = 3; for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2; c.beginPath(); c.moveTo(470 + Math.cos(a) * 330, 420 + Math.sin(a) * 300); c.lineTo(470 + Math.cos(a) * 410, 420 + Math.sin(a) * 370); c.stroke(); } c.lineWidth = 2; c.beginPath(); c.ellipse(470, 420, 315, 285, 0, 0, 7); c.stroke(); }
+function brainHatch(c) {
+  c.save(); c.beginPath(); c.ellipse(470, 470, 270, 190, 0, 0, Math.PI); c.clip(); c.lineWidth = 2;
+  for (let k = -40; k < 40; k++) { const x = 470 + k * 12; c.beginPath(); c.moveTo(x, 420); c.lineTo(x - 60, 640); c.stroke(); }
+  c.restore();
+}
+function network(c) {
+  const L = [[170, 4], [330, 6], [490, 6], [650, 3]], P = L.map(([x, n]) => Array.from({ length: n }, (_, i) => [x, 420 + (i - (n - 1) / 2) * 80]));
+  c.lineWidth = 4; for (let l = 0; l < 3; l++) P[l].forEach(([x1, y1]) => P[l + 1].forEach(([x2, y2]) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }));
+}
+function netNodes(c) { const L = [[170, 4], [330, 6], [490, 6], [650, 3]]; L.forEach(([x, n]) => { for (let i = 0; i < n; i++) { const y = 420 + (i - (n - 1) / 2) * 80; c.beginPath(); c.arc(x, y, 20, 0, 7); c.fill(); } }); }
+function sheet(c, cx, cy, rot, top) {
+  c.save(); c.translate(cx, cy); c.rotate(rot);
+  c.globalCompositeOperation = 'destination-out'; c.fillRect(-140, -185, 280, 370); c.globalCompositeOperation = 'source-over';
+  c.lineWidth = 4; c.beginPath(); c.moveTo(-140, -185); c.lineTo(100, -185); c.lineTo(140, -145); c.lineTo(140, 185); c.lineTo(-140, 185); c.closePath(); c.stroke();
+  c.beginPath(); c.moveTo(100, -185); c.lineTo(100, -145); c.lineTo(140, -145); c.stroke();
+  if (top) { c.lineWidth = 3; for (let i = 0; i < 9; i++) { const y = -40 + i * 22, w = i % 4 === 3 ? 140 : 230; c.beginPath(); c.moveTo(-115, y); c.lineTo(-115 + w, y); c.stroke(); }
+    c.strokeRect(-115, 120, 110, 50); [20, 34, 14, 42].forEach((h, i) => c.fillRect(-105 + i * 25, 165 - h, 14, h)); }
+  c.restore();
+}
+function papers(c) { sheet(c, 390, 450, -.2, false); sheet(c, 460, 430, -.05, false); sheet(c, 530, 420, .1, true); }
+function paperTitles(c) { c.save(); c.translate(530, 420); c.rotate(.1); c.lineWidth = 8; c.beginPath(); c.moveTo(-115, -130); c.lineTo(80, -130); c.moveTo(-115, -100); c.lineTo(20, -100); c.stroke(); c.restore(); }
+function audience(c) {
+  const rows = [[560, 6, 34], [630, 7, 40], [710, 7, 47]];
+  rows.forEach(([y, n, r]) => { for (let i = 0; i < n; i++) { const x = 130 + (i + (n === 6 ? .5 : 0)) * (540 / 6.5); c.beginPath(); c.arc(x, y - r * 1.1, r * .55, 0, 7); c.fill(); c.beginPath(); c.ellipse(x, y + r * .4, r * .95, r * .7, 0, Math.PI, 2 * Math.PI); c.fill(); } });
+}
+function screenBoard(c) { c.lineWidth = 5; c.strokeRect(220, 200, 380, 220); c.lineWidth = 4; c.beginPath(); c.moveTo(250, 380); c.bezierCurveTo(330, 370, 360, 260, 440, 300); c.bezierCurveTo(500, 330, 530, 240, 570, 230); c.stroke(); c.beginPath(); c.moveTo(410, 420); c.lineTo(410, 470); c.stroke(); }
+function rings(c) {
+  for (let k = 1; k <= 11; k++) { const r = k * 23; c.lineWidth = k === 11 ? 12 : 3; c.beginPath(); for (let a = 0; a <= 64; a++) { const t = a / 64 * Math.PI * 2, rr = r * (1 + .05 * Math.sin(t * 3 + k) + .03 * Math.sin(t * 7 - k)); a ? c.lineTo(460 + Math.cos(t) * rr, 430 + Math.sin(t) * rr * .9) : c.moveTo(460 + Math.cos(t) * rr, 430 + Math.sin(t) * rr * .9); } c.closePath(); c.stroke(); }
+  c.lineWidth = 3; c.beginPath(); c.moveTo(460, 430); c.lineTo(560, 380); c.lineTo(600, 395); c.lineTo(700, 330); c.stroke();
+}
+function milestoneRings(c) { [4, 7, 10].forEach((k) => { const r = k * 23; c.lineWidth = 7; c.beginPath(); for (let a = 0; a <= 64; a++) { const t = a / 64 * Math.PI * 2, rr = r * (1 + .05 * Math.sin(t * 3 + k) + .03 * Math.sin(t * 7 - k)); a ? c.lineTo(460 + Math.cos(t) * rr, 430 + Math.sin(t) * rr * .9) : c.moveTo(460 + Math.cos(t) * rr, 430 + Math.sin(t) * rr * .9); } c.closePath(); c.stroke(); }); }
+function thinker(c) {
+  c.save(); c.translate(800, 975); c.scale(1.35, 1.35); c.translate(-800, -960); c.lineCap = 'round';
+  c.beginPath(); c.ellipse(798, 772, 29, 33, -.15, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(772, 760); c.bezierCurveTo(778, 728, 826, 722, 836, 758); c.bezierCurveTo(848, 796, 866, 840, 886, 884); c.quadraticCurveTo(862, 896, 840, 872); c.quadraticCurveTo(828, 830, 818, 806); c.quadraticCurveTo(800, 770, 772, 760); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(812, 800); c.quadraticCurveTo(866, 808, 870, 872); c.quadraticCurveTo(874, 930, 856, 958); c.lineTo(748, 958); c.quadraticCurveTo(742, 900, 780, 842); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(850, 952); c.lineTo(742, 882); c.quadraticCurveTo(716, 878, 712, 902); c.lineTo(764, 962); c.closePath(); c.fill();
+  c.lineWidth = 22; c.beginPath(); c.moveTo(836, 836); c.lineTo(752, 884); c.stroke();
+  c.lineWidth = 17; c.beginPath(); c.moveTo(752, 884); c.lineTo(782, 802); c.stroke();
+  c.restore();
+}
+function neurons(c) {
+  const P = [[230, 330], [460, 210], [720, 300], [320, 560], [590, 520], [800, 600], [500, 380]];
+  const den = (x, y, a, l, d) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; c.lineWidth = d + 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); if (d > 0) { den(x2, y2, a - .5 + rnd() * .2, l * .7, d - 1); den(x2, y2, a + .5 - rnd() * .2, l * .7, d - 1); } };
+  P.forEach(([x, y], i) => {
+    for (let k = 0; k < 5; k++) den(x, y, rnd() * 6.28, 55 + rnd() * 25, 2);
+    const [x2, y2] = P[(i + 1) % P.length]; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + x2) / 2 + 60, (y + y2) / 2 - 60, x2, y2); c.stroke();
+    c.beginPath(); c.arc(x, y, 15, 0, 7); c.fill();
+  });
+}
+let tips = [];
+function branches(c) {
+  tips = [];
+  const br = (x, y, a, l, w, d) => {
+    const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + x2) / 2 + (rnd() - .5) * l * .3, (y + y2) / 2, x2, y2); c.stroke();
+    if (d <= 2) tips.push([x2, y2]);
+    if (d > 0) { br(x2, y2, a - .32 - rnd() * .3, l * (.72 + rnd() * .1), w * .68, d - 1); br(x2, y2, a + .32 + rnd() * .3, l * (.72 + rnd() * .1), w * .68, d - 1); }
+  };
+  br(440, 905, -Math.PI / 2, 160, 28, 7);
+}
+function blossoms(c, light) { tips.forEach(([x, y], i) => { if ((i % 2 === 0) !== light) for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(x + (rnd() - .5) * 30, y + (rnd() - .5) * 30, 8 + rnd() * 9, 0, 7); c.fill(); } }); }
+function hill(c) { c.lineWidth = 6; c.beginPath(); c.moveTo(60, 965); c.quadraticCurveTo(500, 860, 940, 965); c.stroke(); c.lineWidth = 3; for (let i = 0; i < 26; i++) { const x = 120 + i * 30, y = 960 - Math.sin((x - 60) / 880 * Math.PI) * 48; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 6 - rnd() * 12, y - 14 - rnd() * 10); c.stroke(); } }
+let tent = [];
+function anemone(c) {
+  tent = []; c.beginPath(); c.ellipse(500, 905, 150, 34, 0, 0, 7); c.fill(); c.lineCap = 'round';
+  for (let i = 0; i < 34; i++) {
+    const f = i / 33, a = -Math.PI + .25 + f * (Math.PI - .5), sx = 500 + Math.cos(a) * 140, sy = 895 + Math.sin(a) * 20;
+    const L = 230 + rnd() * 170, ex = sx + Math.cos(a) * L * .55, ey = sy - L * (0.7 + rnd() * .25), cx = sx + Math.cos(a) * L * .15, cy = sy - L * .55;
+    for (let s = 0; s < 10; s++) { const u = s / 10, v = (s + 1) / 10, q = (t) => [(1 - t) ** 2 * sx + 2 * (1 - t) * t * cx + t * t * ex, (1 - t) ** 2 * sy + 2 * (1 - t) * t * cy + t * t * ey]; const [x1, y1] = q(u), [x2, y2] = q(v); c.lineWidth = 15 - u * 9; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    tent.push([ex, ey]);
+  }
+}
+function tentTips(c) { tent.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); }); }
+function seabed(c) { c.lineWidth = 5; c.beginPath(); c.moveTo(40, 960); for (let x = 40; x <= 960; x += 40) c.quadraticCurveTo(x + 20, 950 + (rnd() - .5) * 20, x + 40, 960); c.stroke(); [[200, 940, 60, 32], [800, 935, 75, 40], [880, 948, 30, 18]].forEach(([x, y, rx, ry]) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, Math.PI, 2 * Math.PI); c.stroke(); }); }
+
+
+/* ---------- sample a drawing into points ---------- */
+const off = document.createElement('canvas'); off.width = off.height = 1000; const oc = off.getContext('2d', { willReadFrequently: true });
+function sample(draw, n, color, size) {
+  oc.clearRect(0, 0, 1000, 1000); oc.strokeStyle = oc.fillStyle = '#fff'; draw(oc);
+  const d = oc.getImageData(0, 0, 1000, 1000).data, pts = [];
+  for (let y = 0; y < 1000; y += 3) for (let x = 0; x < 1000; x += 3) if (d[(y * 1000 + x) * 4 + 3] > 100) pts.push([x, y]);
+  for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  const c = hex(color), out = [];
+  for (let i = 0; i < n; i++) { const p = pts[i % Math.max(1, pts.length)] || [500, 500]; out.push({ x: p[0] + (rnd() - .5) * 2, y: p[1] + (rnd() - .5) * 2, c, s: size }); }
+  return out;
+}
+function layers(ls, n) { let out = []; ls.forEach(([f, w, col, s]) => { out = out.concat(sample(f, Math.round(n * w), col, s)); }); while (out.length < n) out.push(out[out.length - 1]); return out.slice(0, n); }
+
+
+function build() {
+  seed = tab === 'sakura' ? 7 : 11;
+  const N = W < 900 ? 1500 : 3400, A = Math.round(N * .26), B = N - A, p = palette();
+  forms = {
+    head: tab === 'sakura' ? sample(thinker, A, '#3a2f5c', 2.2) : sample(head, A, p.head, 1.6),
+    ground: tab === 'sakura' ? sample(thinker, A, '#3a2f5c', 2.2) : sample(seabed, A, p.ground, 1.6),
+    brain: layers([[(c) => brain(c, 470, 420, 290), .62, '#fbe7d3', 2.1], [brainHatch, .16, '#c7a9ec', 1.7], [sunburst, .22, '#f2b37c', 2]], B),
+    network: layers([[network, .64, '#cdbcff', 2], [netNodes, .36, '#ffc3d8', 2.8]], B),
+    papers: layers([[papers, .82, '#f7ead9', 2], [paperTitles, .18, '#ff9fbf', 2.4]], B),
+    audience: layers([[audience, .74, '#17163a', 2.6], [screenBoard, .26, '#ffd7a8', 2.2]], B),
+    rings: layers([[rings, .72, '#e8c9a4', 2], [milestoneRings, .28, '#ff9fbf', 2.4]], B),
+    final: tab === 'sakura' ? layers([[branches, .36, p.a, 2.8], [(c) => blossoms(c, false), .38, p.b, 2.6], [(c) => blossoms(c, true), .3, p.b2, 2.6]], B)
+                            : layers([[anemone, .8, p.a, 2.6], [tentTips, .2, p.b, 3]], B)
+  };
+  const old = parts;
+  parts = [];
+  for (let i = 0; i < N; i++) {
+    const o = old[i], g = i < A ? 0 : 1;
+    parts.push({ g, i: g ? i - A : i, d: rnd() * .35, fx: o ? o.fx : 500 + (rnd() - .5) * 600, fy: o ? o.fy : 500 + (rnd() - .5) * 600, fc: o ? o.fc : hex(p.brain), dx: 0, dy: 0, vx: 0, vy: 0 });
+  }
+}
+function morph() {
+  const [fa, fb] = PAGES[page];
+  for (const p of parts) { p.from = { x: p.fx, y: p.fy, c: p.fc }; p.to = forms[p.g ? fb : fa][p.i]; }
+  mt0 = performance.now(); if (reduce) mt0 -= 5000;
+}
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+function frame(now) {
+  if (tab === 'ocean') ctx.clearRect(0, 0, W, H); else { munch(now); ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc); ctx.fillStyle = ctx.strokeStyle = '#151633'; ctx.shadowColor = 'rgba(255,175,205,.55)'; ctx.shadowBlur = 14 * sc; thinker(ctx); ctx.shadowBlur = 0; thinker(ctx); ctx.restore(); }
+  M.sx = (M.x - ox) / sc; M.sy = (M.y - oy) / sc;
+  const raw = (now - mt0) / 1800, finalB = PAGES[page][1] === 'final';
+  if (tab === 'ocean') drawBubbles(true);
+  for (const p of parts) {
+    const u = ease(Math.min(1, Math.max(0, (raw - p.d) / .65)));
+    let x = lerp(p.from.x, p.to.x, u), y = lerp(p.from.y, p.to.y, u);
+    const c = u >= 1 ? p.to.c : [lerp(p.from.c[0], p.to.c[0], u), lerp(p.from.c[1], p.to.c[1], u), lerp(p.from.c[2], p.to.c[2], u)];
+    if (p.g && finalB) { const h = Math.max(0, 905 - p.to.y) / 400; x += Math.sin(now * (tab === 'ocean' ? .0016 : .001) + p.to.y * .012) * h * (tab === 'ocean' ? 16 : 5) * u; }
+    else if (p.g) { x += Math.sin(now * .0009 + p.to.y * .015) * 4 * u; y += Math.cos(now * .0007 + p.to.x * .012) * 2.5 * u; }
+    const ddx = x + p.dx - M.sx, ddy = y + p.dy - M.sy, d2 = ddx * ddx + ddy * ddy;
+    if (d2 < 8100 && d2 > 1) { const f = (1 - d2 / 8100) * 2.2 / Math.sqrt(d2); p.vx += ddx * f; p.vy += ddy * f; }
+    p.vx += -p.dx * .04; p.vy += -p.dy * .04; p.vx *= .86; p.vy *= .86; p.dx += p.vx; p.dy += p.vy;
+    p.fx = x; p.fy = y; p.fc = c; x += p.dx; y += p.dy;
+    const s = (p.to.s || 1.8) * sc * 1.1;
+    ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; ctx.fillRect(ox + x * sc - s / 2, oy + y * sc - s / 2, s, s);
+  }
+  if (tab === 'sakura') { drawPetals(now, finalB && raw > 1); drawDots(now); }
+  if (tab === 'ocean') drawFish(now);
+  requestAnimationFrame(frame);
+}
+/* ---------- Munch dusk: undulating bands of sky, sea and shore ---------- */
+const SKY = ['#1c1d4a', '#2a2a5c', '#3d3570', '#5b4683', '#8a5c8f', '#c47d96', '#e3a77f'];
+function munch(now) {
+  const hz = H * .6, t = reduce ? 0 : now * .00025;
+  const g = ctx.createLinearGradient(0, 0, 0, hz); SKY.forEach((col, i) => g.addColorStop(i / (SKY.length - 1), col));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 2);
+  ctx.fillStyle = '#1b2556'; ctx.fillRect(0, hz, W, H - hz);
+  ctx.lineCap = 'round';
+  const band = (y0, amp, f, ph, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let x = -20; x <= W + 20; x += 18) { const y = y0 + Math.sin(x * f + t * 3 + ph) * amp + Math.sin(x * f * 2.3 - t * 2 + ph) * amp * .4; x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); };
+  for (let i = 0; i < 9; i++) band(hz * (.12 + i * .1), 10 + i * 2, .004 + i * .0003, i * 1.7, `rgba(${i < 5 ? '150,130,210' : '255,190,200'},${.08 + i * .012})`, 18 + i * 3);
+  for (let i = 0; i < 7; i++) band(hz + 14 + i * (H - hz) * .1, 5 + i, .006, i * 2.1, `rgba(120,150,230,${.1 + i * .015})`, 10 + i * 3);
+  ctx.fillStyle = 'rgba(255,200,150,.35)'; ctx.fillRect(0, hz - 2, W, 3);
+  ctx.fillStyle = '#d8c3a6'; ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W + 20; x += 20) { const p = x / W, y = H - (H * .07 + p * p * H * .22) + Math.sin(x * .01 + t * 2) * 6; ctx.lineTo(x, y); }
+  ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,95,90,.35)'; ctx.lineWidth = 3;
+  for (let k = 1; k < 4; k++) { ctx.beginPath(); for (let x = 0; x <= W; x += 20) { const p = x / W, y = H - (H * .07 + p * p * H * .22) * (1 - k * .22) + Math.sin(x * .012 + t * 2 + k) * 5; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+}
+
+/* ---------- cursor trail: small pink particles ---------- */
+let dots = [];
+const DOT = ['#ffc3d8', '#ff9fbf', '#ffe4ed', '#f7b0c8', '#f2b37c'];
+function spawnDot(x, y, vx, vy) { if (dots.length > 600) dots.shift(); dots.push({ x, y, vx, vy, life: 1, k: .006 + rnd() * .01, c: DOT[Math.floor(rnd() * DOT.length)], s: 2.2 + rnd() * 2.4 }); }
+function drawDots(now) {
+  dots = dots.filter((d) => {
+    d.vx = d.vx * .96 + Math.sin(now * .0008 + d.y * .012) * .03; d.vy = d.vy * .96 - .01 + Math.cos(now * .0006 + d.x * .01) * .02;
+    d.x += d.vx; d.y += d.vy; d.life -= d.k;
+    ctx.globalAlpha = Math.max(0, d.life); ctx.fillStyle = d.c; ctx.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s);
+    return d.life > 0;
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- sakura petals ---------- */
+const PETAL = ['#ffb7cf', '#ffd3e1', '#ff9fbf', '#ffe6ee', '#f3b58a'];
+function spawnPetal(x, y, vx = (rnd() - .3) * .8, vy = .3 + rnd() * .5) { if (petals.length > 260) petals.shift(); petals.push({ x, y, vx, vy, r: rnd() * 6, vr: (rnd() - .5) * .1, s: 4 + rnd() * 5, c: PETAL[Math.floor(rnd() * PETAL.length)] }); }
+function drawPetals(now, spawn = true) {
+  if (spawn && petals.length < 70 && rnd() < (reduce ? .05 : .25) && tips.length) { const [x, y] = tips[Math.floor(rnd() * tips.length)]; spawnPetal(x, y); }
+  const minX = -ox / sc - 60, maxX = (W - ox) / sc + 60, maxY = (H - oy) / sc + 40;
+  petals = petals.filter((p) => {
+    const dx = p.x - M.sx, dy = p.y - M.sy, d2 = dx * dx + dy * dy;
+    if (d2 < 14400 && d2 > 1) { const f = (1 - d2 / 14400) * .9 / Math.sqrt(d2); p.vx += dx * f; p.vy += dy * f; }
+    p.vx = p.vx * .97 + Math.sin(now * .0008 + p.y * .012) * .05 + .012; p.vy = p.vy * .97 + .018 + Math.cos(now * .0006 + p.x * .01) * .02; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.fillStyle = p.c; ctx.save(); ctx.translate(ox + p.x * sc, oy + p.y * sc); ctx.rotate(p.r); ctx.beginPath(); ctx.ellipse(0, 0, p.s * sc, p.s * .5 * sc, 0, 0, 7); ctx.fill(); ctx.restore();
+    return p.y < maxY && p.x > minX && p.x < maxX;
+  });
+}
+
+/* ---------- ocean: bubbles + an original clownfish ---------- */
+function drawBubbles(live) {
+  if (bubbles.length < 40 && rnd() < .08) bubbles.push({ x: rnd() * 1000, y: 1000, r: 2 + rnd() * 5, v: .4 + rnd() * .8 });
+  ctx.strokeStyle = 'rgba(220,245,255,.5)'; ctx.lineWidth = 1;
+  bubbles = bubbles.filter((b) => { b.y -= b.v; b.x += Math.sin(b.y * .03) * .4; ctx.beginPath(); ctx.arc(ox + b.x * sc, oy + b.y * sc, b.r * sc, 0, 7); ctx.stroke(); return b.y > -200; });
+}
+function drawFish(now) {
+  const tx = M.on ? M.sx : 500 + Math.sin(now * .0005) * 260, ty = M.on ? M.sy : 520 + Math.sin(now * .0011) * 90;
+  fish.vx = fish.vx * .9 + (tx - fish.x) * .006; fish.vy = fish.vy * .9 + (ty - fish.y) * .006; fish.x += fish.vx; fish.y += fish.vy;
+  if (Math.abs(fish.vx) > .15) fish.dir = fish.vx > 0 ? 1 : -1;
+  const z = sc * 1.25, wag = Math.sin(now * .012) * .25;
+  ctx.save(); ctx.translate(ox + fish.x * sc, oy + fish.y * sc); ctx.scale(fish.dir * z, z); ctx.rotate(Math.max(-.4, Math.min(.4, fish.vy * .05)));
+  ctx.fillStyle = '#ff7a1a'; ctx.strokeStyle = '#2a1408'; ctx.lineWidth = 1.6;
+  ctx.save(); ctx.rotate(wag); ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-44, -14); ctx.quadraticCurveTo(-38, 0, -44, 14); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.ellipse(0, 0, 30, 17, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.fillStyle = '#fff';
+  [[-14, 6], [6, 7], [22, 4]].forEach(([x, w]) => { ctx.beginPath(); ctx.ellipse(x, 0, w, 20, 0, 0, 7); ctx.fill(); ctx.stroke(); });
+  ctx.restore(); ctx.beginPath(); ctx.ellipse(0, 0, 30, 17, 0, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.moveTo(-8, -15); ctx.quadraticCurveTo(2, -28, 12, -15); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(19, -4, 4.5, 0, 7); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(20, -4, 2.4, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (W >= 900) { const bw = W * .54; sc = Math.min(bw / 1000, (H - 40) / 1000) * .95; ox = W - bw + (bw - 1000 * sc) / 2 - W * .02; oy = H - 1000 * sc - 76; }
+  else { sc = Math.min(W / 1000, H * .4 / 1000) * 1.05; ox = (W - 1000 * sc) / 2; oy = H * .5 - 1000 * sc; }
+  build(); morph();
+}
+function go() {
+  const h = location.hash.slice(1); page = PAGES[h] ? h : 'home';
+  document.querySelectorAll('main section').forEach((s) => s.classList.toggle('on', s.id === page));
+  document.querySelectorAll('nav a').forEach((a) => { if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (parts.length) { morph(); scrollTo(0, 0); }
+}
+function setTab(name) {
+  tab = name; document.body.classList.toggle('ocean', name === 'ocean');
+  document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.id === 't-' + name));
+  hintEl.textContent = HINTS[name]; petals = []; bubbles = []; build(); morph();
+  try { localStorage.setItem('bt-scene', name); } catch (e) {}
+}
+let lastTrail = { x: 0, y: 0 };
+addEventListener('pointermove', (e) => {
+  M.x = e.clientX; M.y = e.clientY; M.on = true;
+  const mx = e.clientX - lastTrail.x, my = e.clientY - lastTrail.y;
+  if (tab === 'sakura' && mx * mx + my * my > 160) {
+    lastTrail = { x: e.clientX, y: e.clientY };
+    for (let i = 0; i < 5; i++) spawnDot(e.clientX + (rnd() - .5) * 8, e.clientY + (rnd() - .5) * 8, mx * .04 + (rnd() - .5) * 1.2, my * .04 + (rnd() - .5) * 1.2);
+  }
+});
+document.addEventListener('pointerleave', () => { M.x = M.y = -1e4; M.on = false; });
+addEventListener('pointerdown', (e) => {
+  if (e.target.closest('a,button,main section')) return;
+  const x = (e.clientX - ox) / sc, y = (e.clientY - oy) / sc;
+  if (tab === 'sakura') for (let i = 0; i < 60; i++) { const a = rnd() * 6.283, v = 1 + rnd() * 3.5; spawnDot(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v); }
+  else for (let i = 0; i < 14; i++) bubbles.push({ x: x + (rnd() - .5) * 30, y: y + rnd() * 20, r: 2 + rnd() * 6, v: .8 + rnd() * 1.2 });
+});
+document.getElementById('t-sakura').addEventListener('click', () => setTab('sakura'));
+document.getElementById('t-ocean').addEventListener('click', () => setTab('ocean'));
+addEventListener('hashchange', go);
+addEventListener('resize', resize);
+const retheme = () => setTab(tab);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+let saved = 'sakura'; try { saved = localStorage.getItem('bt-scene') || 'sakura'; } catch (e) {}
+tab = saved === 'ocean' ? 'ocean' : 'sakura'; document.body.classList.toggle('ocean', tab === 'ocean');
+document.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b.id === 't-' + tab)); hintEl.textContent = HINTS[tab];
+go(); resize(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
